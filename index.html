@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>OJT Resume Builder | Student Leadership</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --ink: #0f1117;
+      --ink-soft: #2d3142;
+      --ink-muted: #5f6580;
+      --ink-faint: #9ba3b8;
+      --paper: #ffffff;
+      --surface: #f6f7fb;
+      --border: #e4e7f0;
+      --accent: #1a3a5c;
+      --accent-light: #e8eef6;
+      --accent-mid: #3a6598;
+      --danger: #c0392b;
+      --success: #1a7a4a;
+      --shadow-sm: 0 1px 4px rgba(15,17,23,0.07);
+      --shadow-md: 0 4px 20px rgba(15,17,23,0.10);
+      --shadow-lg: 0 12px 48px rgba(15,17,23,0.14);
+      --radius: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .app-header {
+      background: var(--accent);
+      color: #fff;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      box-shadow: 0 2px 16px rgba(10,20,40,0.28);
+    }
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-logo-icon {
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .app-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #fff;
+    }
+    .app-logo-sub {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .download-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .download-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-right: 4px;
+    }
+    .btn-dl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      letter-spacing: 0.3px;
+    }
+    .btn-dl:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-dl:active { transform: translateY(0); }
+    .btn-dl svg { flex-shrink: 0; }
+    .app-body {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      height: calc(100vh - 58px);
+      margin-top: 58px;
+      overflow: hidden;
+    }
+    .form-panel {
+      background: var(--paper);
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 18px 16px 40px;
+    }
+    .form-panel::-webkit-scrollbar { width: 5px; }
+    .form-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    .s-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .s-card:hover { box-shadow: var(--shadow-sm); }
+    .s-head {
+      padding: 12px 16px;
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .s-head:hover { background: #edf0f8; }
+    .s-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s-icon {
+      width: 26px;
+      height: 26px;
+      background: var(--accent-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .s-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.2px;
+    }
+    .s-chevron {
+      font-size: 11px;
+      color: var(--ink-faint);
+      transition: transform 0.2s;
+    }
+    .s-body { padding: 14px 16px 16px; display: block; }
+    .s-body.collapsed { display: none; }
+    .f-group { margin-bottom: 11px; }
+    .f-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .f-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .f-input, .f-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--paper);
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .f-input::placeholder, .f-textarea::placeholder { color: var(--ink-faint); }
+    .f-input:focus, .f-textarea:focus {
+      outline: none;
+      border-color: var(--accent-mid);
+      box-shadow: 0 0 0 3px rgba(58,101,152,0.12);
+    }
+    .f-textarea {
+      display: block;
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.5;
+      min-width: 0;
+    }
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      margin-bottom: 10px;
+      position: relative;
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .entry-card .rm-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: #fee;
+      color: var(--danger);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      line-height: 1;
+    }
+    .entry-card .rm-btn:hover { background: #fcc; }
+    .add-entry-btn {
+      width: 100%;
+      padding: 8px;
+      border: 1.5px dashed var(--border);
+      border-radius: 7px;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--ink-faint);
+      cursor: pointer;
+      margin-top: 4px;
+      transition: all 0.18s;
+    }
+    .add-entry-btn:hover {
+      border-color: var(--accent-mid);
+      color: var(--accent-mid);
+      background: var(--accent-light);
+    }
+    .skills-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      min-height: 40px;
+      background: var(--paper);
+      cursor: text;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .skills-box:focus-within {
+      border-color: var(--accent-mid);
+      box-shadow: 0 0 0 3px rgba(58,101,152,0.12);
+    }
+    .skill-chip {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      animation: chipIn 0.15s ease;
+    }
+    @keyframes chipIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    .skill-chip .rm-chip { cursor: pointer; color: var(--accent-mid); font-size: 14px; line-height: 1; }
+    .skill-chip .rm-chip:hover { color: var(--danger); }
+    .skills-text-input {
+      border: none;
+      outline: none;
+      flex: 1;
+      min-width: 90px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: transparent;
+      padding: 2px 3px;
+    }
+    .skills-hint { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+    .preview-panel {
+      background: #d8dce6;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px 48px;
+    }
+    .preview-panel::-webkit-scrollbar { width: 6px; }
+    .preview-panel::-webkit-scrollbar-thumb { background: #b0b5c4; border-radius: 10px; }
+    .preview-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8892a8;
+      margin-bottom: 14px;
+      align-self: flex-start;
+      margin-left: calc((100% - 750px)/2 + 4px);
+    }
+    #resumePaper {
+      background: #fff;
+      width: 750px;
+      min-height: 1060px;
+      box-shadow: var(--shadow-lg);
+      padding: 64px 72px 72px;
+      font-family: 'EB Garamond', 'Georgia', 'Times New Roman', serif;
+      color: #111;
+      font-size: 11pt;
+      line-height: 1.55;
+    }
+    .r-name { font-size: 30pt; font-weight: 600; text-align: center; letter-spacing: 3px; color: #000; line-height: 1.1; margin-bottom: 7px; }
+    .r-contact { text-align: center; font-size: 9.5pt; color: #444; line-height: 1.9; margin-bottom: 18px; }
+    .r-divider-thick { border: none; border-top: 2.5px solid #111; margin-bottom: 18px; }
+    .r-divider-thin { border: none; border-top: 1px solid #999; margin-bottom: 8px; }
+    .r-section { margin-bottom: 20px; }
+    .r-section-title {
+      font-family: 'EB Garamond', 'Georgia', serif;
+      font-size: 11pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #111;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #bbb;
+      margin-bottom: 10px;
+    }
+    .r-entry { margin-bottom: 13px; }
+    .r-entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .r-entry-primary { font-size: 11pt; font-weight: 600; color: #0a0a0a; flex: 1; }
+    .r-entry-date { font-size: 9.5pt; color: #555; white-space: nowrap; font-style: italic; }
+    .r-entry-secondary { font-size: 10.5pt; font-style: italic; color: #333; margin-top: 1px; margin-bottom: 3px; }
+    .r-entry-body { font-size: 10.5pt; color: #2a2a2a; line-height: 1.6; }
+    .r-skills { font-size: 10.5pt; color: #2a2a2a; line-height: 1.7; }
+    .r-summary { font-size: 10.5pt; color: #2a2a2a; line-height: 1.65; }
+    .r-empty { color: #ccc; font-style: italic; font-size: 10pt; text-align: center; padding: 40px 0; }
+    .r-placeholder { color: #d0d0d0; }
+  </style>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-logo">
+    <div class="app-logo-icon">📄</div>
+    <div>
+      <div class="app-logo-text">Resume Builder</div>
+      <div class="app-logo-sub">OJT &amp; Internship Resume</div>
+    </div>
+  </div>
+  <div class="download-bar">
+    <span class="download-label">Export</span>
+    <button class="btn-dl" onclick="downloadPDF()">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 13h10M8 2v8m0 0-3-3m3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PDF
+    </button>
+    <button class="btn-dl" onclick="downloadDOCX()">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 13h10M8 2v8m0 0-3-3m3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      DOCX
+    </button>
+    <button class="btn-dl" onclick="downloadTXT()">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 13h10M8 2v8m0 0-3-3m3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      TXT
+    </button>
+    <button class="btn-dl" onclick="downloadJSON()">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 13h10M8 2v8m0 0-3-3m3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      JSON
+    </button>
+  </div>
+</header>
+
+<div class="app-body">
+  <div class="form-panel" id="formPanel"></div>
+  <div class="preview-panel">
+    <div class="preview-label">Live Preview — A4</div>
+    <div id="resumePaper"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  let uid = 1;
+  const id = () => uid++;
+
+  // Track which sections are open
+  let sectionStates = {
+    personal: true,
+    summary: false,
+    leadership: false,
+    education: false,
+    skills: false,
+    projects: false,
+    extra: false,
+    certs: false
+  };
+
+  let D = {
+    personal: { name:'', email:'', phone:'', location:'', linkedin:'', website:'' },
+    summary: '',
+    leadership: [{ id:id(), organization:'', role:'', start:'', end:'', desc:'' }],
+    education:  [{ id:id(), school:'', degree:'', program:'', start:'', end:'', gpa:'' }],
+    skills: [],
+    projects:   [{ id:id(), name:'', url:'', desc:'' }],
+    certs:      [{ id:id(), name:'', issuer:'', date:'', url:'' }],
+    extra:      [{ id:id(), org:'', role:'', start:'', end:'', desc:'' }]
+  };
+
+  function buildForm() {
+    document.getElementById('formPanel').innerHTML =
+      card('personal', '👤', 'Personal Information', personalFields()) +
+      card('summary', '🎯', 'Career Objective', summaryField()) +
+      card('leadership', '🏅', 'Leadership & Organization', leadershipFields()) +
+      card('education', '🎓', 'Education', eduFields()) +
+      card('skills', '🛠️', 'Skills', skillsField()) +
+      card('projects', '🚀', 'Projects', projFields()) +
+      card('extra', '🌟', 'Extracurricular Activities', extraFields()) +
+      card('certs', '🏆', 'Certifications', certFields());
+    bindEvents();
+  }
+
+  function card(sectionKey, icon, title, body) {
+    const isOpen = sectionStates[sectionKey] || false;
+    return `
+    <div class="s-card" data-section="${sectionKey}">
+      <div class="s-head" data-section="${sectionKey}">
+        <div class="s-head-left">
+          <div class="s-icon">${icon}</div>
+          <span class="s-title">${title}</span>
+        </div>
+        <span class="s-chevron">${isOpen ? '▴' : '▾'}</span>
+      </div>
+      <div class="s-body${isOpen ? '' : ' collapsed'}">${body}</div>
+    </div>`;
+  }
+
+  function inp(fieldKey, val, ph, type='text') {
+    return `<input type="${type}" class="f-input" data-field="${fieldKey}" value="${esc(val)}" placeholder="${ph}">`;
+  }
+
+  function ta(fieldKey, val, ph, rows=3) {
+    return `<textarea class="f-textarea" data-field="${fieldKey}" placeholder="${ph}" rows="${rows}">${esc(val)}</textarea>`;
+  }
+
+  function entryInp(section, eid, key, val, ph, type='text') {
+    return `<input type="${type}" class="f-input" data-entry="${section}" data-eid="${eid}" data-key="${key}" value="${esc(val)}" placeholder="${ph}">`;
+  }
+
+  function entryTa(section, eid, key, val, ph) {
+    return `<textarea class="f-textarea" data-entry="${section}" data-eid="${eid}" data-key="${key}" placeholder="${ph}" rows="3">${esc(val)}</textarea>`;
+  }
+
+  function personalFields() {
+    const p = D.personal;
+    return `
+      <div class="f-group"><label class="f-label">Full Name</label>${inp('personal.name', p.name, 'Juan A. dela Cruz')}</div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Email</label>${inp('personal.email', p.email, 'juan@email.com', 'email')}</div>
+        <div class="f-group"><label class="f-label">Phone</label>${inp('personal.phone', p.phone, '+63 912 345 6789', 'tel')}</div>
+      </div>
+      <div class="f-group"><label class="f-label">Location</label>${inp('personal.location', p.location, 'Manila, Philippines')}</div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">LinkedIn</label>${inp('personal.linkedin', p.linkedin, 'linkedin.com/in/juan')}</div>
+        <div class="f-group"><label class="f-label">Website / Portfolio</label>${inp('personal.website', p.website, 'juandelacruz.dev')}</div>
+      </div>`;
+  }
+
+  function summaryField() {
+    return `<div class="f-group"><label class="f-label">Career Objective</label>${ta('summary', D.summary, 'Aspiring IT student seeking an OJT opportunity to apply leadership and technical skills in a professional environment…', 4)}</div>`;
+  }
+
+  function leadershipFields() {
+    return D.leadership.map(e => `
+      <div class="entry-card">
+        <button class="rm-btn" type="button" data-remove="leadership" data-eid="${e.id}">×</button>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Organization / Club</label>${entryInp('leadership', e.id, 'organization', e.organization, 'Student Council')}</div>
+          <div class="f-group"><label class="f-label">Position / Role</label>${entryInp('leadership', e.id, 'role', e.role, 'President')}</div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Start</label>${entryInp('leadership', e.id, 'start', e.start, 'Aug 2024')}</div>
+          <div class="f-group"><label class="f-label">End</label>${entryInp('leadership', e.id, 'end', e.end, 'Present')}</div>
+        </div>
+        <div class="f-group"><label class="f-label">Key Contributions</label>${entryTa('leadership', e.id, 'desc', e.desc, '• Led a team of 15 students to organize university-wide career fair…\n• Managed budget and logistics for community outreach program…')}</div>
+      </div>`
+    ).join('') + `<button class="add-entry-btn" type="button" data-add="leadership">+ Add Leadership / Organization</button>`;
+  }
+
+  function extraFields() {
+    return D.extra.map(e => `
+      <div class="entry-card">
+        <button class="rm-btn" type="button" data-remove="extra" data-eid="${e.id}">×</button>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Organization / Club</label>${entryInp('extra', e.id, 'org', e.org, 'Debate Society')}</div>
+          <div class="f-group"><label class="f-label">Role</label>${entryInp('extra', e.id, 'role', e.role, 'Member')}</div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Start</label>${entryInp('extra', e.id, 'start', e.start, '2023')}</div>
+          <div class="f-group"><label class="f-label">End</label>${entryInp('extra', e.id, 'end', e.end, '2024')}</div>
+        </div>
+        <div class="f-group"><label class="f-label">Description</label>${entryTa('extra', e.id, 'desc', e.desc, '• Participated in inter-school debate competitions…')}</div>
+      </div>`
+    ).join('') + `<button class="add-entry-btn" type="button" data-add="extra">+ Add Activity</button>`;
+  }
+
+  function eduFields() {
+    return D.education.map(e => `
+      <div class="entry-card">
+        <button class="rm-btn" type="button" data-remove="education" data-eid="${e.id}">×</button>
+        <div class="f-group"><label class="f-label">School / University</label>${entryInp('education', e.id, 'school', e.school, 'University of the Philippines')}</div>
+        <div class="f-group"><label class="f-label">Program / Major</label>${entryInp('education', e.id, 'program', e.program, 'Bachelor of Science in Computer Science')}</div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Year Started</label>${entryInp('education', e.id, 'start', e.start, '2023')}</div>
+          <div class="f-group"><label class="f-label">Year Graduated</label>${entryInp('education', e.id, 'end', e.end, '2027')}</div>
+        </div>
+        <div class="f-group"><label class="f-label">GPA / GWA (optional)</label>${entryInp('education', e.id, 'gpa', e.gpa, '1.75')}</div>
+      </div>`
+    ).join('') + `<button class="add-entry-btn" type="button" data-add="education">+ Add Education</button>`;
+  }
+
+  function skillsField() {
+    return `
+      <div class="f-group">
+        <label class="f-label">Skills</label>
+        <div class="skills-box" data-skills-box>
+          ${D.skills.map(s => `<span class="skill-chip">${esc(s)}<span class="rm-chip" data-remove-skill="${esc(s)}">×</span></span>`).join('')}
+          <input id="skInput" class="skills-text-input" type="text" placeholder="${D.skills.length ? '' : 'Leadership, Public Speaking, Python…'}" data-skill-input>
+        </div>
+        <div class="skills-hint">Press Enter or comma to add a skill</div>
+      </div>`;
+  }
+
+  function projFields() {
+    return D.projects.map(p => `
+      <div class="entry-card">
+        <button class="rm-btn" type="button" data-remove="projects" data-eid="${p.id}">×</button>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Project Name</label>${entryInp('projects', p.id, 'name', p.name, 'Campus Event App')}</div>
+          <div class="f-group"><label class="f-label">URL (optional)</label>${entryInp('projects', p.id, 'url', p.url, 'github.com/username/project', 'url')}</div>
+        </div>
+        <div class="f-group"><label class="f-label">Description</label>${entryTa('projects', p.id, 'desc', p.desc, 'Developed a mobile app to streamline student organization events and announcements…')}</div>
+      </div>`
+    ).join('') + `<button class="add-entry-btn" type="button" data-add="projects">+ Add Project</button>`;
+  }
+
+  function certFields() {
+    return D.certs.map(c => `
+      <div class="entry-card">
+        <button class="rm-btn" type="button" data-remove="certs" data-eid="${c.id}">×</button>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Certification</label>${entryInp('certs', c.id, 'name', c.name, 'Google Project Management')}</div>
+          <div class="f-group"><label class="f-label">Issuer</label>${entryInp('certs', c.id, 'issuer', c.issuer, 'Coursera')}</div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Date</label>${entryInp('certs', c.id, 'date', c.date, 'May 2025')}</div>
+          <div class="f-group"><label class="f-label">Credential URL</label>${entryInp('certs', c.id, 'url', c.url, 'https://coursera.org/…', 'url')}</div>
+        </div>
+      </div>`
+    ).join('') + `<button class="add-entry-btn" type="button" data-add="certs">+ Add Certification</button>`;
+  }
+
+  function bindEvents() {
+    // Section toggle
+    document.querySelectorAll('.s-head').forEach(head => {
+      head.addEventListener('click', function(e) {
+        // Don't toggle if clicking on an input/button inside the head
+        if (e.target.closest('input, button, .rm-chip')) return;
+        const sectionKey = this.dataset.section;
+        const body = this.nextElementSibling;
+        const chev = this.querySelector('.s-chevron');
+        const isOpen = !body.classList.contains('collapsed');
+        body.classList.toggle('collapsed', isOpen);
+        chev.textContent = isOpen ? '▾' : '▴';
+        sectionStates[sectionKey] = !isOpen;
+      });
+    });
+
+    // Personal & summary fields
+    document.querySelectorAll('[data-field]').forEach(el => {
+      el.addEventListener('input', function() {
+        const f = this.dataset.field;
+        if (f.startsWith('personal.')) {
+          D.personal[f.slice(9)] = this.value;
+        } else {
+          D[f] = this.value;
+        }
+        renderPreview();
+      });
+    });
+
+    // Entry fields
+    document.querySelectorAll('[data-entry]').forEach(el => {
+      el.addEventListener('input', function() {
+        const { entry, eid, key } = this.dataset;
+        const arr = D[entry];
+        if (arr) {
+          const obj = arr.find(x => x.id == parseInt(eid));
+          if (obj) {
+            obj[key] = this.value;
+            renderPreview();
+          }
+        }
+      });
+    });
+
+    // Add entry buttons
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const section = this.dataset.add;
+        addEntry(section);
+      });
+    });
+
+    // Remove entry buttons
+    document.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const section = this.dataset.remove;
+        const eid = parseInt(this.dataset.eid);
+        removeEntry(section, eid);
+      });
+    });
+
+    // Skills input
+    const skillInput = document.getElementById('skInput');
+    if (skillInput) {
+      skillInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          const v = this.value.trim().replace(/,+$/, '').replace(/,$/, '');
+          if (v && !D.skills.includes(v)) {
+            D.skills.push(v);
+            rebuildSkillsOnly();
+            renderPreview();
+          } else {
+            this.value = '';
+          }
+        }
+      });
+    }
+
+    // Remove skill chips
+    document.querySelectorAll('[data-remove-skill]').forEach(chip => {
+      chip.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const skill = this.dataset.removeSkill;
+        D.skills = D.skills.filter(x => x !== skill);
+        rebuildSkillsOnly();
+        renderPreview();
+      });
+    });
+
+    // Skills box click to focus input
+    const skillsBox = document.querySelector('[data-skills-box]');
+    if (skillsBox) {
+      skillsBox.addEventListener('click', function(e) {
+        if (e.target === this || e.target.classList.contains('skills-box')) {
+          document.getElementById('skInput')?.focus();
+        }
+      });
+    }
+  }
+
+  function rebuildSkillsOnly() {
+    const skillsContainer = document.querySelector('[data-skills-box]');
+    if (!skillsContainer) return;
+    const currentInput = document.getElementById('skInput');
+    const currentValue = currentInput ? currentInput.value : '';
+    skillsContainer.innerHTML = 
+      D.skills.map(s => `<span class="skill-chip">${esc(s)}<span class="rm-chip" data-remove-skill="${esc(s)}">×</span></span>`).join('') +
+      `<input id="skInput" class="skills-text-input" type="text" placeholder="${D.skills.length ? '' : 'Leadership, Public Speaking, Python…'}" data-skill-input value="${esc(currentValue)}">`;
+    
+    // Rebind skills events
+    const newInput = document.getElementById('skInput');
+    if (newInput) {
+      newInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          const v = this.value.trim().replace(/,+$/, '').replace(/,$/, '');
+          if (v && !D.skills.includes(v)) {
+            D.skills.push(v);
+            rebuildSkillsOnly();
+            renderPreview();
+          } else {
+            this.value = '';
+          }
+        }
+      });
+    }
+    document.querySelectorAll('[data-remove-skill]').forEach(chip => {
+      chip.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const skill = this.dataset.removeSkill;
+        D.skills = D.skills.filter(x => x !== skill);
+        rebuildSkillsOnly();
+        renderPreview();
+      });
+    });
+  }
+
+  function addEntry(section) {
+    const templates = {
+      leadership: { id:id(), organization:'', role:'', start:'', end:'', desc:'' },
+      education: { id:id(), school:'', degree:'', program:'', start:'', end:'', gpa:'' },
+      projects: { id:id(), name:'', url:'', desc:'' },
+      certs: { id:id(), name:'', issuer:'', date:'', url:'' },
+      extra: { id:id(), org:'', role:'', start:'', end:'', desc:'' }
+    };
+    if (templates[section]) {
+      D[section].push(templates[section]);
+      // Keep the section open
+      sectionStates[section] = true;
+      buildForm();
+      renderPreview();
+    }
+  }
+
+  function removeEntry(section, eid) {
+    if (D[section]) {
+      D[section] = D[section].filter(x => x.id !== eid);
+      buildForm();
+      renderPreview();
+    }
+  }
+
+  function renderPreview() {
+    const p = D.personal;
+    const contactParts = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean);
+    const anyContent = p.name || contactParts.length || D.summary ||
+      D.leadership.some(e=>e.organization||e.role) ||
+      D.education.some(e=>e.school||e.program) ||
+      D.skills.length ||
+      D.projects.some(e=>e.name) ||
+      D.certs.some(c=>c.name) ||
+      D.extra.some(e=>e.org||e.role);
+
+    if (!anyContent) {
+      document.getElementById('resumePaper').innerHTML = `<div class="r-empty">Start filling in the form<br>to see your resume here</div>`;
+      return;
+    }
+
+    let html = '';
+    html += `<div class="r-name">${p.name ? esc(p.name) : '<span class="r-placeholder">Your Name</span>'}</div>`;
+    if (contactParts.length) {
+      html += `<div class="r-contact">${contactParts.map(esc).join('&ensp;·&ensp;')}</div>`;
+    }
+    html += `<hr class="r-divider-thick">`;
+
+    // Career Objective
+    if (D.summary.trim()) {
+      html += `<div class="r-section">
+        <div class="r-section-title">Career Objective</div>
+        <div class="r-summary">${esc(D.summary).replace(/\n/g,'<br>')}</div>
+      </div>`;
+    }
+
+    // Leadership & Organization
+    const leads = D.leadership.filter(e=>e.organization||e.role);
+    if (leads.length) {
+      html += `<div class="r-section"><div class="r-section-title">Leadership & Organization</div>`;
+      leads.forEach(e => {
+        const dates = [e.start, e.end || (e.start ? 'Present' : '')].filter(Boolean).join(' – ');
+        html += `<div class="r-entry">
+          <div class="r-entry-row">
+            <div class="r-entry-primary">${esc(e.role) || esc(e.organization) || '&nbsp;'}</div>
+            ${dates ? `<div class="r-entry-date">${esc(dates)}</div>` : ''}
+          </div>
+          ${e.organization ? `<div class="r-entry-secondary">${esc(e.organization)}</div>` : ''}
+          ${e.desc ? `<div class="r-entry-body">${esc(e.desc).replace(/\n/g,'<br>')}</div>` : ''}
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Education
+    const edus = D.education.filter(e=>e.school||e.program);
+    if (edus.length) {
+      html += `<div class="r-section"><div class="r-section-title">Education</div>`;
+      edus.forEach(e => {
+        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
+        const dates = [e.start, e.end].filter(Boolean).join(' – ');
+        html += `<div class="r-entry">
+          <div class="r-entry-row">
+            <div class="r-entry-primary">${esc(e.school)}</div>
+            ${dates ? `<div class="r-entry-date">${esc(dates)}</div>` : ''}
+          </div>
+          ${sub ? `<div class="r-entry-secondary">${esc(sub)}${e.gpa ? ` · GWA: ${esc(e.gpa)}` : ''}</div>` : ''}
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Skills
+    if (D.skills.length) {
+      html += `<div class="r-section">
+        <div class="r-section-title">Skills</div>
+        <div class="r-skills">${D.skills.map(esc).join(' &nbsp;·&nbsp; ')}</div>
+      </div>`;
+    }
+
+    // Projects
+    const projs = D.projects.filter(p=>p.name);
+    if (projs.length) {
+      html += `<div class="r-section"><div class="r-section-title">Projects</div>`;
+      projs.forEach(p => {
+        html += `<div class="r-entry">
+          <div class="r-entry-row">
+            <div class="r-entry-primary">${esc(p.name)}${p.url ? ` <span style="font-size:9pt;font-weight:400;font-style:italic">— ${esc(p.url)}</span>` : ''}</div>
+          </div>
+          ${p.desc ? `<div class="r-entry-body">${esc(p.desc).replace(/\n/g,'<br>')}</div>` : ''}
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Certifications
+    const certs = D.certs.filter(c=>c.name);
+    if (certs.length) {
+      html += `<div class="r-section"><div class="r-section-title">Certifications</div>`;
+      certs.forEach(c => {
+        html += `<div class="r-entry">
+          <div class="r-entry-row">
+            <div class="r-entry-primary">${esc(c.name)}</div>
+            ${c.date ? `<div class="r-entry-date">${esc(c.date)}</div>` : ''}
+          </div>
+          ${c.issuer ? `<div class="r-entry-secondary">${esc(c.issuer)}</div>` : ''}
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    // Extracurricular Activities
+    const extras = D.extra.filter(e=>e.org||e.role);
+    if (extras.length) {
+      html += `<div class="r-section"><div class="r-section-title">Extracurricular Activities</div>`;
+      extras.forEach(e => {
+        const dates = [e.start, e.end].filter(Boolean).join(' – ');
+        html += `<div class="r-entry">
+          <div class="r-entry-row">
+            <div class="r-entry-primary">${esc(e.org)}</div>
+            ${dates ? `<div class="r-entry-date">${esc(dates)}</div>` : ''}
+          </div>
+          ${e.role ? `<div class="r-entry-secondary">${esc(e.role)}</div>` : ''}
+          ${e.desc ? `<div class="r-entry-body">${esc(e.desc).replace(/\n/g,'<br>')}</div>` : ''}
+        </div>`;
+      });
+      html += `</div>`;
+    }
+
+    document.getElementById('resumePaper').innerHTML = html;
+  }
+
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function fname() {
+    return (D.personal.name || 'resume').replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
+  }
+
+  // ── EXPORT FUNCTIONS ──
+  window.downloadPDF = function() {
+    const el = document.getElementById('resumePaper');
+    const opt = {
+      margin: 0,
+      filename: `${fname()}_resume.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2.5, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(el).save();
+  };
+
+  window.downloadDOCX = function() {
+    const p = D.personal;
+    const contact = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean).join('  ·  ');
+    let body = `<h1 style="font-size:24pt;text-align:center;letter-spacing:3pt;margin-bottom:4pt">${esc(p.name)}</h1>`;
+    if (contact) body += `<p style="text-align:center;font-size:9.5pt;color:#444">${esc(contact)}</p>`;
+    body += `<hr style="border:1.5pt solid #000;margin:10pt 0">`;
+    if (D.summary) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:0 0 6pt">Career Objective</h2>`;
+      body += `<p style="font-size:10.5pt">${esc(D.summary)}</p>`;
+    }
+    const leads = D.leadership.filter(e=>e.organization||e.role);
+    if (leads.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Leadership & Organization</h2>`;
+      leads.forEach(e => {
+        const d = [e.start, e.end || (e.start?'Present':'')].filter(Boolean).join(' – ');
+        body += `<p><b>${esc(e.role||e.organization)}</b> — <i>${esc(e.organization||'')}</i>${d ? ' &nbsp;&nbsp;<span style="color:#555;font-size:9.5pt">'+esc(d)+'</span>' : ''}</p>`;
+        if (e.desc) body += `<p style="font-size:10.5pt;margin-left:12pt">${esc(e.desc)}</p>`;
+      });
+    }
+    const edus = D.education.filter(e=>e.school||e.program);
+    if (edus.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Education</h2>`;
+      edus.forEach(e => {
+        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
+        const d = [e.start, e.end].filter(Boolean).join(' – ');
+        body += `<p><b>${esc(e.school)}</b>${d ? ' <span style="color:#555;font-size:9.5pt">('+esc(d)+')</span>' : ''}</p>`;
+        if (sub) body += `<p style="font-style:italic;margin-left:12pt">${esc(sub)}${e.gpa?' · GWA: '+esc(e.gpa):''}</p>`;
+      });
+    }
+    if (D.skills.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Skills</h2>`;
+      body += `<p>${D.skills.map(esc).join(' &nbsp;·&nbsp; ')}</p>`;
+    }
+    const projs = D.projects.filter(p=>p.name);
+    if (projs.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Projects</h2>`;
+      projs.forEach(p => {
+        body += `<p><b>${esc(p.name)}</b>${p.url ? ' — <i>'+esc(p.url)+'</i>' : ''}</p>`;
+        if (p.desc) body += `<p style="margin-left:12pt">${esc(p.desc)}</p>`;
+      });
+    }
+    const certs = D.certs.filter(c=>c.name);
+    if (certs.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Certifications</h2>`;
+      certs.forEach(c => {
+        body += `<p><b>${esc(c.name)}</b>${c.date?' ('+esc(c.date)+')':''} ${c.issuer ? '— <i>'+esc(c.issuer)+'</i>' : ''}</p>`;
+      });
+    }
+    const extras = D.extra.filter(e=>e.org||e.role);
+    if (extras.length) {
+      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Extracurricular Activities</h2>`;
+      extras.forEach(e => {
+        const d = [e.start, e.end].filter(Boolean).join(' – ');
+        body += `<p><b>${esc(e.org)}</b>${e.role ? ' — <i>'+esc(e.role)+'</i>' : ''}${d ? ' <span style="color:#555;font-size:9.5pt">('+esc(d)+')</span>' : ''}</p>`;
+        if (e.desc) body += `<p style="margin-left:12pt">${esc(e.desc)}</p>`;
+      });
+    }
+    const fullHTML = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:11pt;margin:1in 1.2in;color:#111;line-height:1.5}</style></head><body>${body}</body></html>`;
+    triggerDownload(new Blob([fullHTML],{type:'application/msword'}), `${fname()}_resume.doc`);
+  };
+
+  window.downloadTXT = function() {
+    const p = D.personal;
+    let t = '';
+    if (p.name) t += p.name.toUpperCase() + '\n' + '═'.repeat(Math.min(p.name.length, 50)) + '\n\n';
+    const contact = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean).join('  |  ');
+    if (contact) t += contact + '\n\n';
+    if (D.summary) t += `CAREER OBJECTIVE\n${'─'.repeat(20)}\n${D.summary}\n\n`;
+    const leads = D.leadership.filter(e=>e.organization||e.role);
+    if (leads.length) {
+      t += `LEADERSHIP & ORGANIZATION\n${'─'.repeat(27)}\n`;
+      leads.forEach(e => {
+        const d = [e.start, e.end || (e.start?'Present':'')].filter(Boolean).join(' – ');
+        t += `${e.role||e.organization}${e.organization ? ' — ' + e.organization : ''}\n`;
+        if (d) t += `${d}\n`;
+        if (e.desc) t += `${e.desc}\n`;
+        t += '\n';
+      });
+    }
+    const edus = D.education.filter(e=>e.school||e.program);
+    if (edus.length) {
+      t += `EDUCATION\n${'─'.repeat(9)}\n`;
+      edus.forEach(e => {
+        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
+        const d = [e.start, e.end].filter(Boolean).join(' – ');
+        t += `${e.school}\n${sub}${d ? ' (' + d + ')' : ''}\n`;
+        if (e.gpa) t += `GWA: ${e.gpa}\n`;
+        t += '\n';
+      });
+    }
+    if (D.skills.length) t += `SKILLS\n${'─'.repeat(6)}\n${D.skills.join(', ')}\n\n`;
+    const projs = D.projects.filter(p=>p.name);
+    if (projs.length) {
+      t += `PROJECTS\n${'─'.repeat(8)}\n`;
+      projs.forEach(p => {
+        t += `${p.name}${p.url ? ' — ' + p.url : ''}\n`;
+        if (p.desc) t += `${p.desc}\n`;
+        t += '\n';
+      });
+    }
+    triggerDownload(new Blob([t],{type:'text/plain;charset=utf-8'}), `${fname()}_resume.txt`);
+  };
+
+  window.downloadJSON = function() {
+    triggerDownload(new Blob([JSON.stringify(D, null, 2)],{type:'application/json;charset=utf-8'}), `${fname()}_resume.json`);
+  };
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 100);
+  }
+
+  // ── INIT ──
+  buildForm();
+  renderPreview();
+})();
+</script>
+</body>
+</html>
