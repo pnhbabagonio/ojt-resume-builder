@@ -9,20 +9,20 @@
   <style>
     :root {
       --ink: #0f1117;
-      --ink-soft: #2d3142;
-      --ink-muted: #5f6580;
-      --ink-faint: #9ba3b8;
+      --ink-soft: #1a1d2e;
+      --ink-muted: #3a3f55;
+      --ink-faint: #6b7089;
       --paper: #ffffff;
       --surface: #f6f7fb;
-      --border: #e4e7f0;
-      --accent: #1a3a5c;
-      --accent-light: #e8eef6;
-      --accent-mid: #3a6598;
-      --danger: #c0392b;
-      --success: #1a7a4a;
-      --shadow-sm: 0 1px 4px rgba(15,17,23,0.07);
-      --shadow-md: 0 4px 20px rgba(15,17,23,0.10);
-      --shadow-lg: 0 12px 48px rgba(15,17,23,0.14);
+      --border: #d5d8e4;
+      --accent: #0d2137;
+      --accent-light: #dce4f0;
+      --accent-mid: #2a5078;
+      --danger: #b5302a;
+      --success: #0f5c36;
+      --shadow-sm: 0 1px 4px rgba(15,17,23,0.08);
+      --shadow-md: 0 4px 20px rgba(15,17,23,0.12);
+      --shadow-lg: 0 12px 48px rgba(15,17,23,0.16);
       --radius: 10px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +46,7 @@
       left: 0;
       right: 0;
       z-index: 200;
-      box-shadow: 0 2px 16px rgba(10,20,40,0.28);
+      box-shadow: 0 2px 16px rgba(10,20,40,0.30);
     }
     .app-logo {
       display: flex;
@@ -56,7 +56,7 @@
     .app-logo-icon {
       width: 30px;
       height: 30px;
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.18);
       border-radius: 7px;
       display: flex;
       align-items: center;
@@ -75,7 +75,7 @@
       font-weight: 300;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
+      color: rgba(255,255,255,0.65);
     }
     .download-bar {
       display: flex;
@@ -88,7 +88,7 @@
       font-weight: 500;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.6);
       margin-right: 4px;
     }
     .btn-dl {
@@ -97,8 +97,8 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.10);
       color: #fff;
       font-family: 'DM Sans', sans-serif;
       font-size: 12.5px;
@@ -108,8 +108,8 @@
       letter-spacing: 0.3px;
     }
     .btn-dl:hover {
-      background: rgba(255,255,255,0.18);
-      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.20);
+      border-color: rgba(255,255,255,0.45);
       transform: translateY(-1px);
     }
     .btn-dl:active { transform: translateY(0); }
@@ -171,7 +171,7 @@
     }
     .s-chevron {
       font-size: 11px;
-      color: var(--ink-faint);
+      color: var(--ink-muted);
       transition: transform 0.2s;
     }
     .s-body { padding: 14px 16px 16px; display: block; }
@@ -198,15 +198,15 @@
       border-radius: 7px;
       font-family: 'DM Sans', sans-serif;
       font-size: 13.5px;
-      color: var(--ink);
+      color: #111;
       background: var(--paper);
       transition: border-color 0.18s, box-shadow 0.18s;
     }
-    .f-input::placeholder, .f-textarea::placeholder { color: var(--ink-faint); }
+    .f-input::placeholder, .f-textarea::placeholder { color: #999; }
     .f-input:focus, .f-textarea:focus {
       outline: none;
       border-color: var(--accent-mid);
-      box-shadow: 0 0 0 3px rgba(58,101,152,0.12);
+      box-shadow: 0 0 0 3px rgba(42,80,120,0.15);
     }
     .f-textarea {
       display: block;
@@ -252,7 +252,7 @@
       background: none;
       font-family: 'DM Sans', sans-serif;
       font-size: 13px;
-      color: var(--ink-faint);
+      color: var(--ink-muted);
       cursor: pointer;
       margin-top: 4px;
       transition: all 0.18s;
@@ -276,7 +276,7 @@
     }
     .skills-box:focus-within {
       border-color: var(--accent-mid);
-      box-shadow: 0 0 0 3px rgba(58,101,152,0.12);
+      box-shadow: 0 0 0 3px rgba(42,80,120,0.15);
     }
     .skill-chip {
       background: var(--accent-light);
@@ -300,13 +300,13 @@
       min-width: 90px;
       font-family: 'DM Sans', sans-serif;
       font-size: 13.5px;
-      color: var(--ink);
+      color: #111;
       background: transparent;
       padding: 2px 3px;
     }
-    .skills-hint { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+    .skills-hint { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
     .preview-panel {
-      background: #d8dce6;
+      background: #cdd1de;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -314,13 +314,13 @@
       padding: 32px 24px 48px;
     }
     .preview-panel::-webkit-scrollbar { width: 6px; }
-    .preview-panel::-webkit-scrollbar-thumb { background: #b0b5c4; border-radius: 10px; }
+    .preview-panel::-webkit-scrollbar-thumb { background: #9ba0b5; border-radius: 10px; }
     .preview-label {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #8892a8;
+      color: #6b7089;
       margin-bottom: 14px;
       align-self: flex-start;
       margin-left: calc((100% - 750px)/2 + 4px);
@@ -337,9 +337,9 @@
       line-height: 1.55;
     }
     .r-name { font-size: 30pt; font-weight: 600; text-align: center; letter-spacing: 3px; color: #000; line-height: 1.1; margin-bottom: 7px; }
-    .r-contact { text-align: center; font-size: 9.5pt; color: #444; line-height: 1.9; margin-bottom: 18px; }
+    .r-contact { text-align: center; font-size: 9.5pt; color: #333; line-height: 1.9; margin-bottom: 18px; }
     .r-divider-thick { border: none; border-top: 2.5px solid #111; margin-bottom: 18px; }
-    .r-divider-thin { border: none; border-top: 1px solid #999; margin-bottom: 8px; }
+    .r-divider-thin { border: none; border-top: 1px solid #666; margin-bottom: 8px; }
     .r-section { margin-bottom: 20px; }
     .r-section-title {
       font-family: 'EB Garamond', 'Georgia', serif;
@@ -347,21 +347,21 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: #111;
+      color: #000;
       padding-bottom: 4px;
-      border-bottom: 1.5px solid #bbb;
+      border-bottom: 1.5px solid #666;
       margin-bottom: 10px;
     }
     .r-entry { margin-bottom: 13px; }
     .r-entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .r-entry-primary { font-size: 11pt; font-weight: 600; color: #0a0a0a; flex: 1; }
-    .r-entry-date { font-size: 9.5pt; color: #555; white-space: nowrap; font-style: italic; }
-    .r-entry-secondary { font-size: 10.5pt; font-style: italic; color: #333; margin-top: 1px; margin-bottom: 3px; }
-    .r-entry-body { font-size: 10.5pt; color: #2a2a2a; line-height: 1.6; }
-    .r-skills { font-size: 10.5pt; color: #2a2a2a; line-height: 1.7; }
-    .r-summary { font-size: 10.5pt; color: #2a2a2a; line-height: 1.65; }
-    .r-empty { color: #ccc; font-style: italic; font-size: 10pt; text-align: center; padding: 40px 0; }
-    .r-placeholder { color: #d0d0d0; }
+    .r-entry-primary { font-size: 11pt; font-weight: 600; color: #111; flex: 1; }
+    .r-entry-date { font-size: 9.5pt; color: #444; white-space: nowrap; font-style: italic; }
+    .r-entry-secondary { font-size: 10.5pt; font-style: italic; color: #222; margin-top: 1px; margin-bottom: 3px; }
+    .r-entry-body { font-size: 10.5pt; color: #1a1a1a; line-height: 1.6; }
+    .r-skills { font-size: 10.5pt; color: #1a1a1a; line-height: 1.7; }
+    .r-summary { font-size: 10.5pt; color: #1a1a1a; line-height: 1.65; }
+    .r-empty { color: #bbb; font-style: italic; font-size: 10pt; text-align: center; padding: 40px 0; }
+    .r-placeholder { color: #c0c0c0; }
   </style>
 </head>
 <body>
@@ -407,7 +407,6 @@
   let uid = 1;
   const id = () => uid++;
 
-  // Track which sections are open
   let sectionStates = {
     personal: true,
     summary: false,
@@ -423,7 +422,7 @@
     personal: { name:'', email:'', phone:'', location:'', linkedin:'', website:'' },
     summary: '',
     leadership: [{ id:id(), organization:'', role:'', start:'', end:'', desc:'' }],
-    education:  [{ id:id(), school:'', degree:'', program:'', start:'', end:'', gpa:'' }],
+    education:  [{ id:id(), school:'', program:'', start:'', end:'', gpa:'' }],
     skills: [],
     projects:   [{ id:id(), name:'', url:'', desc:'' }],
     certs:      [{ id:id(), name:'', issuer:'', date:'', url:'' }],
@@ -584,10 +583,8 @@
   }
 
   function bindEvents() {
-    // Section toggle
     document.querySelectorAll('.s-head').forEach(head => {
       head.addEventListener('click', function(e) {
-        // Don't toggle if clicking on an input/button inside the head
         if (e.target.closest('input, button, .rm-chip')) return;
         const sectionKey = this.dataset.section;
         const body = this.nextElementSibling;
@@ -599,7 +596,6 @@
       });
     });
 
-    // Personal & summary fields
     document.querySelectorAll('[data-field]').forEach(el => {
       el.addEventListener('input', function() {
         const f = this.dataset.field;
@@ -612,7 +608,6 @@
       });
     });
 
-    // Entry fields
     document.querySelectorAll('[data-entry]').forEach(el => {
       el.addEventListener('input', function() {
         const { entry, eid, key } = this.dataset;
@@ -627,7 +622,6 @@
       });
     });
 
-    // Add entry buttons
     document.querySelectorAll('[data-add]').forEach(btn => {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -637,7 +631,6 @@
       });
     });
 
-    // Remove entry buttons
     document.querySelectorAll('[data-remove]').forEach(btn => {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -648,7 +641,6 @@
       });
     });
 
-    // Skills input
     const skillInput = document.getElementById('skInput');
     if (skillInput) {
       skillInput.addEventListener('keydown', function(e) {
@@ -666,7 +658,6 @@
       });
     }
 
-    // Remove skill chips
     document.querySelectorAll('[data-remove-skill]').forEach(chip => {
       chip.addEventListener('click', function(e) {
         e.preventDefault();
@@ -678,7 +669,6 @@
       });
     });
 
-    // Skills box click to focus input
     const skillsBox = document.querySelector('[data-skills-box]');
     if (skillsBox) {
       skillsBox.addEventListener('click', function(e) {
@@ -698,7 +688,6 @@
       D.skills.map(s => `<span class="skill-chip">${esc(s)}<span class="rm-chip" data-remove-skill="${esc(s)}">×</span></span>`).join('') +
       `<input id="skInput" class="skills-text-input" type="text" placeholder="${D.skills.length ? '' : 'Leadership, Public Speaking, Python…'}" data-skill-input value="${esc(currentValue)}">`;
     
-    // Rebind skills events
     const newInput = document.getElementById('skInput');
     if (newInput) {
       newInput.addEventListener('keydown', function(e) {
@@ -730,14 +719,13 @@
   function addEntry(section) {
     const templates = {
       leadership: { id:id(), organization:'', role:'', start:'', end:'', desc:'' },
-      education: { id:id(), school:'', degree:'', program:'', start:'', end:'', gpa:'' },
+      education: { id:id(), school:'', program:'', start:'', end:'', gpa:'' },
       projects: { id:id(), name:'', url:'', desc:'' },
       certs: { id:id(), name:'', issuer:'', date:'', url:'' },
       extra: { id:id(), org:'', role:'', start:'', end:'', desc:'' }
     };
     if (templates[section]) {
       D[section].push(templates[section]);
-      // Keep the section open
       sectionStates[section] = true;
       buildForm();
       renderPreview();
@@ -775,7 +763,6 @@
     }
     html += `<hr class="r-divider-thick">`;
 
-    // Career Objective
     if (D.summary.trim()) {
       html += `<div class="r-section">
         <div class="r-section-title">Career Objective</div>
@@ -783,7 +770,6 @@
       </div>`;
     }
 
-    // Leadership & Organization
     const leads = D.leadership.filter(e=>e.organization||e.role);
     if (leads.length) {
       html += `<div class="r-section"><div class="r-section-title">Leadership & Organization</div>`;
@@ -801,25 +787,22 @@
       html += `</div>`;
     }
 
-    // Education
     const edus = D.education.filter(e=>e.school||e.program);
     if (edus.length) {
       html += `<div class="r-section"><div class="r-section-title">Education</div>`;
       edus.forEach(e => {
-        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
         const dates = [e.start, e.end].filter(Boolean).join(' – ');
         html += `<div class="r-entry">
           <div class="r-entry-row">
             <div class="r-entry-primary">${esc(e.school)}</div>
             ${dates ? `<div class="r-entry-date">${esc(dates)}</div>` : ''}
           </div>
-          ${sub ? `<div class="r-entry-secondary">${esc(sub)}${e.gpa ? ` · GWA: ${esc(e.gpa)}` : ''}</div>` : ''}
+          ${e.program ? `<div class="r-entry-secondary">${esc(e.program)}${e.gpa ? ` · GWA: ${esc(e.gpa)}` : ''}</div>` : ''}
         </div>`;
       });
       html += `</div>`;
     }
 
-    // Skills
     if (D.skills.length) {
       html += `<div class="r-section">
         <div class="r-section-title">Skills</div>
@@ -827,14 +810,13 @@
       </div>`;
     }
 
-    // Projects
     const projs = D.projects.filter(p=>p.name);
     if (projs.length) {
       html += `<div class="r-section"><div class="r-section-title">Projects</div>`;
       projs.forEach(p => {
         html += `<div class="r-entry">
           <div class="r-entry-row">
-            <div class="r-entry-primary">${esc(p.name)}${p.url ? ` <span style="font-size:9pt;font-weight:400;font-style:italic">— ${esc(p.url)}</span>` : ''}</div>
+            <div class="r-entry-primary">${esc(p.name)}${p.url ? ` <span style="font-size:9pt;font-weight:400;font-style:italic;color:#444;">— ${esc(p.url)}</span>` : ''}</div>
           </div>
           ${p.desc ? `<div class="r-entry-body">${esc(p.desc).replace(/\n/g,'<br>')}</div>` : ''}
         </div>`;
@@ -842,7 +824,6 @@
       html += `</div>`;
     }
 
-    // Certifications
     const certs = D.certs.filter(c=>c.name);
     if (certs.length) {
       html += `<div class="r-section"><div class="r-section-title">Certifications</div>`;
@@ -858,7 +839,6 @@
       html += `</div>`;
     }
 
-    // Extracurricular Activities
     const extras = D.extra.filter(e=>e.org||e.role);
     if (extras.length) {
       html += `<div class="r-section"><div class="r-section-title">Extracurricular Activities</div>`;
@@ -888,7 +868,7 @@
     return (D.personal.name || 'resume').replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
   }
 
-  // ── EXPORT FUNCTIONS ──
+  // ── DOWNLOAD PDF ──
   window.downloadPDF = function() {
     const el = document.getElementById('resumePaper');
     const opt = {
@@ -901,68 +881,141 @@
     html2pdf().set(opt).from(el).save();
   };
 
+  // ── DOWNLOAD DOCX (matching resume layout) ──
   window.downloadDOCX = function() {
     const p = D.personal;
-    const contact = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean).join('  ·  ');
-    let body = `<h1 style="font-size:24pt;text-align:center;letter-spacing:3pt;margin-bottom:4pt">${esc(p.name)}</h1>`;
-    if (contact) body += `<p style="text-align:center;font-size:9.5pt;color:#444">${esc(contact)}</p>`;
-    body += `<hr style="border:1.5pt solid #000;margin:10pt 0">`;
-    if (D.summary) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:0 0 6pt">Career Objective</h2>`;
-      body += `<p style="font-size:10.5pt">${esc(D.summary)}</p>`;
+    let html = '';
+
+    // Build DOCX content matching the resume preview
+    html += `<div style="font-family: Georgia, 'Times New Roman', serif; color: #000; max-width: 700px; margin: 0 auto; padding: 40px 50px;">`;
+    
+    // Name
+    html += `<h1 style="font-size: 30pt; font-weight: 600; text-align: center; letter-spacing: 3pt; color: #000; margin-bottom: 7pt; font-family: Georgia, serif;">${esc(p.name) || 'Your Name'}</h1>`;
+    
+    // Contact info
+    const contactParts = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean);
+    if (contactParts.length) {
+      html += `<p style="text-align: center; font-size: 9.5pt; color: #333; margin-bottom: 18pt; font-family: Georgia, serif;">${contactParts.map(esc).join(' &ensp;·&ensp; ')}</p>`;
     }
+    
+    html += `<hr style="border: none; border-top: 2.5pt solid #111; margin-bottom: 18pt;">`;
+
+    // Career Objective
+    if (D.summary.trim()) {
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Career Objective</h2>`;
+      html += `<p style="font-size: 10.5pt; color: #1a1a1a; line-height: 1.65; font-family: Georgia, serif;">${esc(D.summary).replace(/\n/g, '<br>')}</p>`;
+      html += `</div>`;
+    }
+
+    // Leadership & Organization
     const leads = D.leadership.filter(e=>e.organization||e.role);
     if (leads.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Leadership & Organization</h2>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Leadership & Organization</h2>`;
       leads.forEach(e => {
-        const d = [e.start, e.end || (e.start?'Present':'')].filter(Boolean).join(' – ');
-        body += `<p><b>${esc(e.role||e.organization)}</b> — <i>${esc(e.organization||'')}</i>${d ? ' &nbsp;&nbsp;<span style="color:#555;font-size:9.5pt">'+esc(d)+'</span>' : ''}</p>`;
-        if (e.desc) body += `<p style="font-size:10.5pt;margin-left:12pt">${esc(e.desc)}</p>`;
+        const dates = [e.start, e.end || (e.start ? 'Present' : '')].filter(Boolean).join(' – ');
+        html += `<div style="margin-bottom: 13pt;">`;
+        html += `<div style="display: flex; justify-content: space-between; align-items: baseline;">`;
+        html += `<span style="font-size: 11pt; font-weight: 600; color: #111; font-family: Georgia, serif;">${esc(e.role) || esc(e.organization) || '&nbsp;'}</span>`;
+        if (dates) html += `<span style="font-size: 9.5pt; color: #444; font-style: italic; font-family: Georgia, serif;">${esc(dates)}</span>`;
+        html += `</div>`;
+        if (e.organization) html += `<div style="font-size: 10.5pt; font-style: italic; color: #222; margin-top: 1pt; margin-bottom: 3pt; font-family: Georgia, serif;">${esc(e.organization)}</div>`;
+        if (e.desc) html += `<div style="font-size: 10.5pt; color: #1a1a1a; line-height: 1.6; font-family: Georgia, serif;">${esc(e.desc).replace(/\n/g, '<br>')}</div>`;
+        html += `</div>`;
       });
+      html += `</div>`;
     }
+
+    // Education
     const edus = D.education.filter(e=>e.school||e.program);
     if (edus.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Education</h2>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Education</h2>`;
       edus.forEach(e => {
-        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
-        const d = [e.start, e.end].filter(Boolean).join(' – ');
-        body += `<p><b>${esc(e.school)}</b>${d ? ' <span style="color:#555;font-size:9.5pt">('+esc(d)+')</span>' : ''}</p>`;
-        if (sub) body += `<p style="font-style:italic;margin-left:12pt">${esc(sub)}${e.gpa?' · GWA: '+esc(e.gpa):''}</p>`;
+        const dates = [e.start, e.end].filter(Boolean).join(' – ');
+        html += `<div style="margin-bottom: 13pt;">`;
+        html += `<div style="display: flex; justify-content: space-between; align-items: baseline;">`;
+        html += `<span style="font-size: 11pt; font-weight: 600; color: #111; font-family: Georgia, serif;">${esc(e.school)}</span>`;
+        if (dates) html += `<span style="font-size: 9.5pt; color: #444; font-style: italic; font-family: Georgia, serif;">${esc(dates)}</span>`;
+        html += `</div>`;
+        if (e.program) html += `<div style="font-size: 10.5pt; font-style: italic; color: #222; font-family: Georgia, serif;">${esc(e.program)}${e.gpa ? ' · GWA: ' + esc(e.gpa) : ''}</div>`;
+        html += `</div>`;
       });
+      html += `</div>`;
     }
+
+    // Skills
     if (D.skills.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Skills</h2>`;
-      body += `<p>${D.skills.map(esc).join(' &nbsp;·&nbsp; ')}</p>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Skills</h2>`;
+      html += `<p style="font-size: 10.5pt; color: #1a1a1a; line-height: 1.7; font-family: Georgia, serif;">${D.skills.map(esc).join(' · ')}</p>`;
+      html += `</div>`;
     }
+
+    // Projects
     const projs = D.projects.filter(p=>p.name);
     if (projs.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Projects</h2>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Projects</h2>`;
       projs.forEach(p => {
-        body += `<p><b>${esc(p.name)}</b>${p.url ? ' — <i>'+esc(p.url)+'</i>' : ''}</p>`;
-        if (p.desc) body += `<p style="margin-left:12pt">${esc(p.desc)}</p>`;
+        html += `<div style="margin-bottom: 13pt;">`;
+        html += `<div style="font-size: 11pt; font-weight: 600; color: #111; font-family: Georgia, serif;">${esc(p.name)}${p.url ? ` <span style="font-size: 9pt; font-weight: 400; font-style: italic; color: #444;">— ${esc(p.url)}</span>` : ''}</div>`;
+        if (p.desc) html += `<div style="font-size: 10.5pt; color: #1a1a1a; line-height: 1.6; font-family: Georgia, serif;">${esc(p.desc).replace(/\n/g, '<br>')}</div>`;
+        html += `</div>`;
       });
+      html += `</div>`;
     }
+
+    // Certifications
     const certs = D.certs.filter(c=>c.name);
     if (certs.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Certifications</h2>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Certifications</h2>`;
       certs.forEach(c => {
-        body += `<p><b>${esc(c.name)}</b>${c.date?' ('+esc(c.date)+')':''} ${c.issuer ? '— <i>'+esc(c.issuer)+'</i>' : ''}</p>`;
+        html += `<div style="margin-bottom: 13pt;">`;
+        html += `<div style="display: flex; justify-content: space-between; align-items: baseline;">`;
+        html += `<span style="font-size: 11pt; font-weight: 600; color: #111; font-family: Georgia, serif;">${esc(c.name)}</span>`;
+        if (c.date) html += `<span style="font-size: 9.5pt; color: #444; font-style: italic; font-family: Georgia, serif;">${esc(c.date)}</span>`;
+        html += `</div>`;
+        if (c.issuer) html += `<div style="font-size: 10.5pt; font-style: italic; color: #222; font-family: Georgia, serif;">${esc(c.issuer)}</div>`;
+        html += `</div>`;
       });
+      html += `</div>`;
     }
+
+    // Extracurricular Activities
     const extras = D.extra.filter(e=>e.org||e.role);
     if (extras.length) {
-      body += `<h2 style="font-size:10.5pt;text-transform:uppercase;letter-spacing:1.5pt;border-bottom:1pt solid #aaa;padding-bottom:3pt;margin:12pt 0 6pt">Extracurricular Activities</h2>`;
+      html += `<div style="margin-bottom: 20pt;">`;
+      html += `<h2 style="font-family: Georgia, serif; font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 2pt; color: #000; border-bottom: 1.5pt solid #666; padding-bottom: 4pt; margin-bottom: 10pt;">Extracurricular Activities</h2>`;
       extras.forEach(e => {
-        const d = [e.start, e.end].filter(Boolean).join(' – ');
-        body += `<p><b>${esc(e.org)}</b>${e.role ? ' — <i>'+esc(e.role)+'</i>' : ''}${d ? ' <span style="color:#555;font-size:9.5pt">('+esc(d)+')</span>' : ''}</p>`;
-        if (e.desc) body += `<p style="margin-left:12pt">${esc(e.desc)}</p>`;
+        const dates = [e.start, e.end].filter(Boolean).join(' – ');
+        html += `<div style="margin-bottom: 13pt;">`;
+        html += `<div style="display: flex; justify-content: space-between; align-items: baseline;">`;
+        html += `<span style="font-size: 11pt; font-weight: 600; color: #111; font-family: Georgia, serif;">${esc(e.org)}</span>`;
+        if (dates) html += `<span style="font-size: 9.5pt; color: #444; font-style: italic; font-family: Georgia, serif;">${esc(dates)}</span>`;
+        html += `</div>`;
+        if (e.role) html += `<div style="font-size: 10.5pt; font-style: italic; color: #222; font-family: Georgia, serif;">${esc(e.role)}</div>`;
+        if (e.desc) html += `<div style="font-size: 10.5pt; color: #1a1a1a; line-height: 1.6; font-family: Georgia, serif;">${esc(e.desc).replace(/\n/g, '<br>')}</div>`;
+        html += `</div>`;
       });
+      html += `</div>`;
     }
-    const fullHTML = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-<head><meta charset='utf-8'><style>body{font-family:'Times New Roman',serif;font-size:11pt;margin:1in 1.2in;color:#111;line-height:1.5}</style></head><body>${body}</body></html>`;
-    triggerDownload(new Blob([fullHTML],{type:'application/msword'}), `${fname()}_resume.doc`);
+
+    html += `</div>`;
+
+    const fullDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset='utf-8'><title>Resume</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #000; }
+</style></head><body>${html}</body></html>`;
+
+    triggerDownload(new Blob([fullDoc], {type: 'application/msword'}), `${fname()}_resume.doc`);
   };
 
+  // ── DOWNLOAD TXT ──
   window.downloadTXT = function() {
     const p = D.personal;
     let t = '';
@@ -985,9 +1038,8 @@
     if (edus.length) {
       t += `EDUCATION\n${'─'.repeat(9)}\n`;
       edus.forEach(e => {
-        const sub = e.program || [e.degree, e.field].filter(Boolean).join(' ');
         const d = [e.start, e.end].filter(Boolean).join(' – ');
-        t += `${e.school}\n${sub}${d ? ' (' + d + ')' : ''}\n`;
+        t += `${e.school}\n${e.program || ''}${d ? ' (' + d + ')' : ''}\n`;
         if (e.gpa) t += `GWA: ${e.gpa}\n`;
         t += '\n';
       });
@@ -1005,6 +1057,7 @@
     triggerDownload(new Blob([t],{type:'text/plain;charset=utf-8'}), `${fname()}_resume.txt`);
   };
 
+  // ── DOWNLOAD JSON ──
   window.downloadJSON = function() {
     triggerDownload(new Blob([JSON.stringify(D, null, 2)],{type:'application/json;charset=utf-8'}), `${fname()}_resume.json`);
   };
